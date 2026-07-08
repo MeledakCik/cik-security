@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import BackgroundCanvas from "@/components/BackgroundCanvas";
 import ExplosionSystem from "@/components/ExplosionSystem";
 import LoadingScreen from "@/components/LoadingScreen";
-import AboutSection from "@/components/PageAbout";
 import { Poppins } from "next/font/google";
 
 const poppins = Poppins({
@@ -21,7 +20,7 @@ export default function Home() {
   );
   const [showAbout, setShowAbout] = useState(false);
 
-  const name = "KASYAF";
+  const name = "SECURITY";
 
   const handleEnter = () => {
     setIsTransitioning(true);
@@ -37,10 +36,6 @@ export default function Home() {
       y: e.clientY,
     }));
     setStars((prev) => [...prev, ...newStars].slice(-60));
-  };
-  const handleClose = () => {
-    setShowAbout(false);
-    setIsTransitioning(false);
   };
 
   const nameVariants = {
@@ -158,7 +153,7 @@ export default function Home() {
                 transition={{ duration: 0.8, delay: 0.5 }}
                 className="text-[11px] xs:text-xs sm:text-sm md:text-base lg:text-lg text-sky-200/70 mt-4 sm:mt-6 mb-8 sm:mb-12 tracking-[0.15em] sm:tracking-[0.2em] uppercase font-medium select-none text-center px-2"
               >
-                Full Stack Developer • Front End & Back End • Cyber Security
+                Testing Security Captcha - Created Security By Me
               </motion.p>
 
               <motion.button
@@ -194,7 +189,6 @@ export default function Home() {
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="fixed inset-0 z-50 select-none"
           >
-            <AboutSection onClose={handleClose} />
           </motion.div>
         )}
       </AnimatePresence>
